@@ -23,6 +23,12 @@ manifest:
       remote: yuchamichami
       revision: fc946760e7f870e512be8fce7a26cc5c004a8663
     - name: zmk-feature-module-physical-layout
+    - name: zmk-feature-custom-settings
+    - name: zmk-feature-runtime-macro
+    - name: zmk-feature-runtime-combo
+    - name: zmk-module-runtime-input-processor
+    - name: zmk-module-ble-management
+    - name: zmk-feature-device-info
     - name: zmk
       revision: main+dya
       import:

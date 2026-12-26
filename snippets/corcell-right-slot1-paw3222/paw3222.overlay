@@ -2,6 +2,7 @@
 #include <dt-bindings/zmk/input_transform.h>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <input/processors.dtsi>
+#include <dt-bindings/zmk/keys.h>
 
 &pinctrl {
     corcell_right_slot1_paw3222_spi0_default: corcell_right_slot1_paw3222_spi0_default {
@@ -35,6 +36,78 @@
         require-prior-idle-ms = <200>;
         excluded-positions = <19 20 21>;
     };
+
+    corcell_trackball_L: corcell_trackball_L {
+        compatible = "cormoran,physical-layout-trackball";
+        display-name = "Left Trackball";
+        size = <120>;
+        x = <620>;
+        y = <60>;
+    };
+
+    corcell_trackball_R: corcell_trackball_R {
+        compatible = "cormoran,physical-layout-trackball";
+        display-name = "Right Trackball";
+        size = <120>;
+        x = <780>;
+        y = <60>;
+    };
+
+    corcell_mouse_rip_R: corcell_mouse_rip_R {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "mouse_right";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        scale-multiplier = <2>;
+        scale-divisor = <5>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        #input-processor-cells = <0>;
+    };
+
+    corcell_mouse_rip_L: corcell_mouse_rip_L {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "mouse_left";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        scale-multiplier = <2>;
+        scale-divisor = <5>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        #input-processor-cells = <0>;
+    };
+
+    corcell_scroll_rip_R: corcell_scroll_rip_R {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "scroll_right";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_HWHEEL>;
+        y-codes = <INPUT_REL_WHEEL>;
+        scale-multiplier = <1>;
+        scale-divisor = <20>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        #input-processor-cells = <0>;
+    };
+
+    corcell_scroll_rip_L: corcell_scroll_rip_L {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "scroll_left";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_HWHEEL>;
+        y-codes = <INPUT_REL_WHEEL>;
+        scale-multiplier = <1>;
+        scale-divisor = <20>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        #input-processor-cells = <0>;
+    };
 };
 
 &trackball_listener_R {
@@ -43,13 +116,13 @@
     input-processors =
         <&corcell_right_slot1_auto_mouse_layer 4 700>,
         <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
-        <&zip_xy_scaler 2 5>;
+        <&corcell_mouse_rip_R>;
 
     scroll_layer {
         layers = <5>;
         input-processors =
             <&corcell_right_slot1_vertical_scroll_mapper>,
-            <&zip_scroll_scaler 1 20>;
+            <&corcell_scroll_rip_R>;
     };
 };
 
@@ -67,13 +140,13 @@
      */
     input-processors =
         <&corcell_right_slot1_auto_mouse_layer 4 700>,
-        <&zip_xy_scaler 2 5>;
+        <&corcell_mouse_rip_L>;
 
     scroll_layer {
         layers = <5>;
         input-processors =
             <&corcell_right_slot1_vertical_scroll_mapper>,
-            <&zip_scroll_scaler 1 20>;
+            <&corcell_scroll_rip_L>;
     };
 };
 

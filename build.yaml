@@ -2,7 +2,8 @@ include:
   - board: xiao_ble/nrf52840/zmk
     shield: corcell_r
     artifact-name: Corcell_R-xiao_ble_zmk
-    snippet: corcell-right-slot1-paw3222
+    snippet: studio-rpc-usb-uart corcell-right-slot1-paw3222
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
   - board: xiao_ble/nrf52840/zmk
     shield: corcell_l
     artifact-name: Corcell_L-xiao_ble_zmk
