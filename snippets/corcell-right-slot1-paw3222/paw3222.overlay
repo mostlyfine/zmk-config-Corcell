@@ -67,7 +67,7 @@
      */
     input-processors =
         <&corcell_right_slot1_auto_mouse_layer 4 700>,
-        <&zip_xy_scaler 2 5>;
+        <&zip_xy_scaler 1 5>;
 
     scroll_layer {
         layers = <5>;
